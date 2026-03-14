@@ -7,9 +7,9 @@ def random_restart(veces=20, limite=100000, fun=noop):
     mejor_estado = None
     mejor_h = float("inf")
 
-    for _ in range(veces):
+    for intento in range(veces):
         estado_inicial = OchoReinasEstado.nuevo()
-        fun(estado_inicial)
+        print(f"\n--- Reinicio {intento + 1} ---")
 
         resultado = hill_climbing(estado_inicial, limite=limite, fun=fun)
         h_resultado = heuristica(resultado)

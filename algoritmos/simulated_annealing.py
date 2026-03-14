@@ -24,11 +24,14 @@ def simulated_annealing(estado_inicial, temperatura, limite=100000, fun=noop):
     i = 0
 
     while i < limite and temperatura.temperatura > temperatura.temp_final:
-        fun(estado_actual)
-
-        vecino = estado_actual.genera_hijo()
+        fun(estado_actual, i)
 
         h_actual = heuristica(estado_actual)
+
+        if h_actual == 0:
+            break
+
+        vecino = estado_actual.genera_hijo()
         h_vecino = heuristica(vecino)
 
         delta = h_vecino - h_actual

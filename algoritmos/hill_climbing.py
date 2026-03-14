@@ -7,9 +7,13 @@ def hill_climbing(estado_inicial, limite=100000, fun=noop):
     i = 0
 
     while i < limite:
-        fun(estado_actual)
+        fun(estado_actual, i)
 
         h_actual = heuristica(estado_actual)
+
+        if h_actual == 0:
+            break
+
         mejor_estado = estado_actual
         mejor_h = h_actual
 
